@@ -21,10 +21,7 @@ This hypothesis is also tested on the Wegmann baseline, where we create an exten
 
 Data: 
 - Reddit: For training, we take triplet-sets comprising (author_1-text1, author_1-text2, author_2-text1) serving as (anchor, same, different) for Triplet-loss-objective for the Reddit-MUD dataset.
-- Wegmann: We take their default conversation data used for their training, and load a cleaned out version (their version has newlines in single line tsv rows, which breaks default tsv format). By cleaning, we mean using escape characters to replace \n with \\n, and similar other whitespace which otherwise would break TSV loading - their default Wegmann model's data format
-
-Evaluation: Using the Wegmann model versions for inference in the LUAR framework, we mean-pool the sentential-representation for each author’s set of texts from m*512 to 512-sized embeddings before performing cosine-similarity for ranking in the LUAR framework. Here, m stands for count of text-samples for a given author. The mean-pooling is done to avoid memory explosion, given LUAR traditionally uses single-logits per text-sample for ranking, while we now have 512 floats per text-sample.
-
+- Wegmann: We take their default conversation data used for their training, and load a cleaned out version (their version has newlines in single line tsv rows, which breaks default tsv format). By cleaning, we mean using escape characters to replace \n with \\\n, and similar other whitespace which otherwise would break TSV loading - their default Wegmann model's data format
 
 
 ### Training and Eval
